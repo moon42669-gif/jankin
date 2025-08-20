@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ألعاب جانكن</title>
+<style>
+body {
+  font-family: 'Cairo', sans-serif;
+  background: 
+    linear-gradient(rgba(253, 234, 156, 0.7), rgba(247, 228, 154, 0.7)), 
+    url("https://i.pinimg.com/736x/75/cb/c4/75cbc4be22ceadec8942646c118ebf3b.jpg") 
+    no-repeat center center fixed;
+  background-size: cover;
+  margin: 0;
+  padding: 20px;
+  color: #4E4E4E;
+  line-height: 1.6; /* تباعد بين السطور */
+}
+  h1 {
+    color: #E98936; /* برتقالي هادئ */
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .input-group {
+    margin-bottom: 12px;
+  }
+  label {
+    font-weight: bold;
+    color: #CC7B2F; /* برتقالي باهت */
+  }
+  input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1.5px solid #E3B877; /* برتقالي فاتح */
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: #fefaeb; /* أصفر باهت جداً */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .bill {
+    background-color: #f7f3e5;
+    border-left: 5px solid #E98936;
+    padding: 15px;
+    margin-top: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    border-radius: 5px;
+  }
+  .bill + .bill {
+    border-top: 1px dashed #E3B877;
+  }
+  button {
+    background: linear-gradient(90deg, #F2A65A, #E98936);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: 0.3s;
+  }
+  button:hover {
+    background: linear-gradient(90deg, #E98936, #CC7B2F);
+  }
+</style>
+</head>
+<body>
+<h1>🎮 ألعاب جانكن</h1>
+<div class="input-group">
+  <label>رقم الطاولة:</label>
+  <input type="number" id="tableNumber" placeholder="أدخل رقم الطاولة">
+</div>
+<div class="input-group">
+  <label>عدد ساعات اللعب:</label>
+  <input type="number" id="playHours" placeholder="أدخل عدد الساعات">
+</div>
+<div class="input-group">
+  <label>عدد اللاعبين:</label>
+  <input type="number" id="playerCount" placeholder="أدخل عدد اللاعبين">
+</div>
+<button onclick="addBill()">➕ أضف ساعة سعادة جديدة</button>
+<div id="billsContainer"></div>
+<script>
+function addBill() {
+  const tableNumber = document.getElementById('tableNumber').value;
+  const playHours = parseInt(document.getElementById('playHours').value);
+  const playerCount = document.getElementById('playerCount').value;
+  if (!tableNumber || !playHours) {
+    alert("يرجى إدخال جميع البيانات");
+    return;
+  }
+  const startTime = new Date(); // الوقت الحالي كبداية
+  // حساب وقت النهاية (ساعة + 5 دقائق لكل ساعة)
+  const endTime = new Date(startTime.getTime() + (playHours * 60 + 5) * 60 * 1000);
+  const startStr = startTime.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+  const endStr = endTime.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+  const billDiv = document.createElement('div');
+  billDiv.classList.add('bill');// إنشاء المربع
+  billDiv.innerHTML = `
+    <strong>📌 الطاولة رقم:</strong> ${tableNumber}<br>
+    <strong>👥 عدد اللاعبين:</strong> ${playerCount}<br>
+    <strong>⏳ وقت البدء:</strong> ${startStr}<br>
+    <strong>⏱ مدة اللعب:</strong> ${playHours} ساعة<br>
+    <strong>🏁 نهاية الوقت:</strong> ${endStr}<br>
+  `;
+  // زر الحذف
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "🗑️ حذف";
+  deleteBtn.onclick = function() {
+    billDiv.remove();
+  };
+  billDiv.appendChild(deleteBtn);
+  // 🔥 أهم سطر (إضافة المربع للحاوية)
+  document.getElementById("billsContainer").appendChild(billDiv);
+  // مسح الحقول
+  document.getElementById('tableNumber').value = '';
+  document.getElementById('playHours').value = '';
+  document.getElementById('playerCount').value = '';
+}
+</script>
+ <footer>
+    &copy; made by Aminah for janken - جميع الحقوق محفوظة
+  </footer>
+</body>
+</html>
